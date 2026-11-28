@@ -82,6 +82,42 @@ git status
 git push
 ```
 
+## Parte 5 — Versão web (página inicial + retrogames.web/dist)
+
+Antes: `cd retrogames.web && npm run build` (gera a pasta `dist`) e volte à raiz do repositório.
+
+```
+git add index.html
+git commit -m "Página inicial na raiz com o botão ENTRAR para a versão web"
+
+git add RetroGames.WebApi/Configuration/FrontEstaticoConfig.cs RetroGames.WebApi/Program.cs
+git commit -m "API serve a página inicial e o front compilado (retrogames.web/dist)"
+
+git add .gitignore retrogames.web/.gitignore retrogames.web/vite.config.js retrogames.web/src/main.jsx
+git commit -m "Build web com caminhos relativos e HashRouter; dist deixa de ser ignorado"
+
+git add retrogames.web/dist
+git commit -m "Versão web compilada (retrogames.web/dist)"
+
+git status
+git push
+```
+
+> `git add retrogames.web/dist` só funciona porque o `.gitignore` já não ignora `dist`. Se o `git status` não mostrar
+> a pasta, confira os dois `.gitignore`.
+> Se o `main.jsx` já foi commitado na Parte 3, o commit 3 continua válido: ele só leva a troca para o HashRouter.
+> **Atenção:** o roteiro da Aula 7 pede `dist` fora do Git. Se o professor exigir isso, desfaça com
+> `git rm -r --cached retrogames.web/dist` e volte a pôr `dist/` no `.gitignore` (a página inicial deixa de funcionar
+> sem rodar `npm run build` antes).
+
+## Parte 6 — Codespaces (API + MySQL rodando no GitHub)
+
+```
+git add .devcontainer/devcontainer.json .devcontainer/docker-compose.yml .devcontainer/preparar.sh .devcontainer/iniciar-api.sh
+git commit -m "Codespaces: MySQL, banco e API sobem sozinhos na porta 5080"
+git push
+```
+
 ## Se algo der errado
 - Arquivo adicionado por engano, antes do commit: `git restore --staged caminho/do/arquivo`.
 - Commit feito, sem push: `git reset --soft HEAD~1`.

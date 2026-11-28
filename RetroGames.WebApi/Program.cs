@@ -46,6 +46,9 @@ using (var escopo = app.Services.CreateScope())
 
 app.UseExceptionHandler();
 
+// Versão web: página inicial (/) e front compilado (/retrogames.web/dist). Antes da autenticação: são arquivos públicos.
+app.UseFrontEstatico();
+
 if (app.Environment.IsDevelopment())
 {
     // Sem AllowAnonymous, a política padrão bloquearia o JSON do OpenAPI e o Swagger mostraria "Failed to load API definition".

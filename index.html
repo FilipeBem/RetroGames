@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1a1033" />
+    <meta name="description" content="RetroGames: loja de jogos retrô usados. Clique em ENTRAR para abrir a loja." />
+    <title>RetroGames · loja de jogos retrô</title>
+    <link rel="icon" type="image/svg+xml" href="./retrogames.web/public/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #1a1033;
+        --ink-2: #2d1b58;
+        --primary: #c2185b;
+        --primary-dark: #9c1249;
+        --cyan: #18c7bd;
+        --yellow: #ffcf33;
+        --cream: #fff7e0;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px;
+        color: var(--cream);
+        font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        font-weight: 600;
+        background-color: var(--ink);
+        background-image:
+          radial-gradient(circle at 10% 20%, var(--yellow) 0 2px, transparent 3px),
+          radial-gradient(circle at 85% 15%, var(--cyan) 0 2px, transparent 3px),
+          radial-gradient(circle at 92% 75%, var(--yellow) 0 2px, transparent 3px),
+          radial-gradient(circle at 25% 85%, var(--cyan) 0 2px, transparent 3px),
+          radial-gradient(circle at 60% 40%, #fff 0 1px, transparent 2px),
+          linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 100%);
+      }
+
+      main {
+        width: 100%;
+        max-width: 34rem;
+        text-align: center;
+        border: 3px solid var(--cream);
+        border-radius: 14px;
+        padding: 40px 24px 32px;
+        background: rgba(26, 16, 51, 0.85);
+        box-shadow: 8px 8px 0 var(--primary);
+      }
+
+      .logo { width: 120px; height: auto; margin-bottom: 20px; }
+
+      h1 {
+        margin: 0 0 16px;
+        font-family: 'Press Start 2P', 'Courier New', monospace;
+        font-weight: 400;
+        font-size: clamp(1.1rem, 5vw, 1.6rem);
+        line-height: 1.5;
+      }
+
+      h1 span { color: var(--yellow); }
+
+      p { margin: 0 0 28px; font-size: 1.1rem; line-height: 1.6; }
+
+      .botao {
+        display: inline-block;
+        min-width: 12rem;
+        padding: 16px 32px;
+        border: 3px solid var(--cream);
+        border-radius: 10px;
+        background: var(--primary);
+        color: #fff;
+        font-family: 'Press Start 2P', 'Courier New', monospace;
+        font-size: 1rem;
+        text-decoration: none;
+        box-shadow: 5px 5px 0 var(--ink-2), 5px 5px 0 3px var(--cream);
+        transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+      }
+
+      .botao:hover {
+        background: var(--primary-dark);
+        transform: translate(-2px, -2px);
+      }
+
+      .botao:active {
+        transform: translate(4px, 4px);
+        box-shadow: 1px 1px 0 var(--ink-2), 1px 1px 0 3px var(--cream);
+      }
+
+      .botao:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+
+      .aviso {
+        display: none;
+        margin: 28px 0 0;
+        padding: 12px 14px;
+        border: 2px dashed var(--yellow);
+        border-radius: 8px;
+        font-size: 0.95rem;
+        text-align: left;
+      }
+
+      .aviso code { color: var(--yellow); }
+
+      @media (prefers-reduced-motion: reduce) {
+        .botao { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg class="logo" viewBox="0 0 48 32" aria-hidden="true" focusable="false">
+        <rect x="3" y="5" width="42" height="22" rx="9" fill="#c2185b" stroke="#fff7e0" stroke-width="2.5" />
+        <rect x="10" y="14" width="12" height="4" fill="#fff7e0" />
+        <rect x="14" y="10" width="4" height="12" fill="#fff7e0" />
+        <rect x="29" y="11" width="5" height="5" fill="#ffcf33" />
+        <rect x="36" y="16" width="5" height="5" fill="#18c7bd" />
+      </svg>
+
+      <h1>RETRO<span>GAMES</span></h1>
+      <p>Loja de jogos retrô usados.<br />Clássicos de Super Nintendo, Mega Drive, PlayStation e mais.</p>
+
+      <a href="./retrogames.web/dist/index.html" class="botao">
+    ENTRAR
+</a>
+
+      <p class="aviso" id="aviso-arquivo">
+        Você abriu este arquivo direto do computador, então a loja não consegue falar com a API.
+        Suba a API (<code>dotnet run --project RetroGames.WebApi</code>) e abra
+        <code>http://localhost:5080</code>.
+      </p>
+    </main>
+
+    <script>
+      // Aberto por duplo clique (file://), o front-end não alcança a API: avisa como abrir do jeito certo.
+      if (location.protocol === 'file:') {
+        document.getElementById('aviso-arquivo').style.display = 'block'
+      }
+    </script>
+  </body>
+</html>

@@ -7,7 +7,7 @@ TestResults/
 
 # Node / front-end
 node_modules/
-dist/
+# retrogames.web/dist (versão web já compilada) vai para o Git, para o ENTRAR da raiz funcionar.
 
 # Configuração local com senhas (use .env.example como modelo)
 .env

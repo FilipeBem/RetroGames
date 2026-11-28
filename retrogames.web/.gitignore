@@ -8,7 +8,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
-dist
+# dist NÃO é ignorado: é a versão web publicada (veja o index.html da raiz)
 dist-ssr
 *.local
 

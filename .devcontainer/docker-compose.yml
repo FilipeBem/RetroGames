@@ -1,0 +1,32 @@
+# Dois containers: "app" (onde roda a API) e "db" (MySQL 8).
+# Os scripts do banco rodam sozinhos na primeira criação do MySQL (pasta docker-entrypoint-initdb.d).
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/base:noble
+    command: sleep infinity
+    volumes:
+      - ..:/workspaces/${localWorkspaceFolderBasename}:cached
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: retrogames
+    volumes:
+      - dados-mysql:/var/lib/mysql
+      - ../database/001_criar_tabelas.sql:/docker-entrypoint-initdb.d/01_criar_tabelas.sql:ro
+      - ../database/002_dados_exemplo.sql:/docker-entrypoint-initdb.d/02_dados_exemplo.sql:ro
+      - ../database/005_modulo_compras.sql:/docker-entrypoint-initdb.d/03_modulo_compras.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pretrogames"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  dados-mysql:

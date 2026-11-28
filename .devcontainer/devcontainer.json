@@ -1,0 +1,19 @@
+{
+  "name": "RetroGames (API .NET 10 + MySQL 8 + front)",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "features": {
+    "ghcr.io/devcontainers/features/dotnet:2": { "version": "10.0" },
+    "ghcr.io/devcontainers/features/node:1": { "version": "lts" }
+  },
+  "forwardPorts": [5080],
+  "portsAttributes": {
+    "5080": { "label": "RetroGames (página inicial + API)", "onAutoForward": "openBrowser" }
+  },
+  "postCreateCommand": "bash .devcontainer/preparar.sh",
+  "postStartCommand": "bash .devcontainer/iniciar-api.sh",
+  "customizations": {
+    "vscode": { "extensions": ["ms-dotnettools.csdevkit", "ms-dotnettools.csharp"] }
+  }
+}
