@@ -1,12 +1,456 @@
-/* Ajustes visuais complementares ao Bootstrap */
+/* =====================================================================
+   RetroGames · identidade visual própria
+   Paleta: roxo-noite (tinta), rosa-arcade (ação principal), ciano e amarelo (destaques).
+   Fontes: "Press Start 2P" (marca e títulos curtos) e "Nunito" (texto).
+   O Bootstrap é a base; aqui ficam as cores, fontes e o jeito de "cartucho" da loja.
+   ===================================================================== */
+
+:root {
+  --rg-ink: #1a1033;
+  --rg-ink-2: #2d1b58;
+  --rg-primary: #c2185b;
+  --rg-primary-dark: #9c1249;
+  --rg-cyan: #18c7bd;
+  --rg-yellow: #ffcf33;
+  --rg-cream: #fff7e0;
+  --rg-bg: #f6f2ff;
+  --rg-muted: #5b5575;
+  --rg-focus: #0a5fd1;
+
+  --bs-body-font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --bs-body-bg: var(--rg-bg);
+  --bs-body-color: var(--rg-ink);
+  --bs-link-color: var(--rg-primary);
+  --bs-link-color-rgb: 194, 24, 91;
+  --bs-link-hover-color: var(--rg-primary-dark);
+  --bs-link-hover-color-rgb: 156, 18, 73;
+  --bs-border-radius: 0.6rem;
+}
+
 body {
-  background-color: #f8f9fa;
+  font-weight: 600;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.fonte-pixel {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+
+.titulo-pagina {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-weight: 400;
+  font-size: clamp(1rem, 3.6vw, 1.35rem);
+  line-height: 1.6;
+  letter-spacing: 0;
+  margin-bottom: 1.25rem;
+}
+
+.text-muted,
+.form-text {
+  color: var(--rg-muted) !important;
+}
+
+/* ---------- Acessibilidade ---------- */
+
+:focus-visible {
+  outline: 3px solid var(--rg-focus);
+  outline-offset: 2px;
+}
+
+.navbar :focus-visible,
+.rg-rodape :focus-visible,
+.rg-hero :focus-visible {
+  outline-color: var(--rg-yellow);
+}
+
+.pular-conteudo {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 2000;
+  background: var(--rg-yellow);
+  color: var(--rg-ink);
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--rg-ink);
+  border-radius: 0.5rem;
+  font-weight: 800;
+}
+
+.pular-conteudo:focus {
+  top: 0.5rem;
+}
+
+/* Área de toque confortável em telas de toque */
+@media (pointer: coarse) {
+  .btn,
+  .form-control,
+  .form-select,
+  .nav-link,
+  .page-link {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Botões: sempre o mesmo visual para a mesma ação ---------- */
+
+.btn {
+  font-weight: 800;
+  border-width: 2px;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+}
+
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--rg-primary);
+  --bs-btn-border-color: var(--rg-ink);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--rg-primary-dark);
+  --bs-btn-hover-border-color: var(--rg-ink);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--rg-primary-dark);
+  --bs-btn-active-border-color: var(--rg-ink);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #8f7f9c;
+  --bs-btn-disabled-border-color: #6d6080;
+  box-shadow: 3px 3px 0 var(--rg-ink);
+}
+
+.btn-primary:hover:not(:disabled),
+.btn-outline-dark:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--rg-ink);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--rg-ink);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--rg-primary);
+  --bs-btn-border-color: var(--rg-primary);
+  --bs-btn-hover-bg: var(--rg-primary);
+  --bs-btn-hover-border-color: var(--rg-primary);
+  --bs-btn-active-bg: var(--rg-primary-dark);
+  --bs-btn-active-border-color: var(--rg-primary-dark);
+}
+
+.btn-outline-dark {
+  --bs-btn-color: var(--rg-ink);
+  --bs-btn-border-color: var(--rg-ink);
+  --bs-btn-hover-bg: var(--rg-ink);
+  --bs-btn-hover-border-color: var(--rg-ink);
+}
+
+/* Excluir/Desativar: sempre vermelho */
+.btn-danger,
+.btn-outline-danger {
+  --bs-btn-color: #fff;
+}
+
+.btn-outline-danger {
+  --bs-btn-color: #b02a37;
+  --bs-btn-border-color: #b02a37;
+  --bs-btn-hover-color: #fff;
+}
+
+.btn-link {
+  font-weight: 700;
+}
+
+/* ---------- Formulários ---------- */
+
+.form-control,
+.form-select {
+  border: 2px solid var(--rg-ink);
+  font-weight: 600;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--rg-focus);
+  box-shadow: 0 0 0 0.2rem rgba(10, 95, 209, 0.25);
+}
+
+.form-label {
+  font-weight: 800;
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: #b02a37;
+}
+
+/* ---------- Navegação ---------- */
+
+.rg-navbar {
+  background: var(--rg-ink);
+  border-bottom: 4px solid var(--rg-primary);
+  --bs-navbar-color: rgba(255, 247, 224, 0.85);
+  --bs-navbar-hover-color: #fff;
+  --bs-navbar-active-color: var(--rg-yellow);
+}
+
+.rg-navbar .nav-link {
+  font-weight: 800;
+  padding-block: 0.6rem;
+}
+
+.rg-navbar .nav-link.active {
+  color: var(--rg-yellow);
+  box-shadow: inset 0 -3px 0 var(--rg-yellow);
+}
+
+.rg-marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--rg-cream);
+  text-decoration: none;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+.rg-marca:hover {
+  color: #fff;
+}
+
+.rg-marca .destaque {
+  color: var(--rg-yellow);
+}
+
+.rg-badge-carrinho {
+  background: var(--rg-yellow);
+  color: var(--rg-ink);
+  border-radius: 999px;
+  min-width: 1.5rem;
+  padding: 0.1rem 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.rg-menu-admin {
+  position: relative;
+}
+
+.rg-menu-admin .dropdown-menu {
+  border: 2px solid var(--rg-ink);
+  box-shadow: 4px 4px 0 var(--rg-ink);
+}
+
+/* ---------- Cartões "cartucho" ---------- */
+
+.rg-card {
+  background: #fff;
+  border: 2px solid var(--rg-ink);
+  border-radius: 0.8rem;
+  box-shadow: 4px 4px 0 var(--rg-ink);
+  overflow: hidden;
 }
 
 .card-jogo {
-  transition: box-shadow 0.15s ease-in-out;
+  position: relative;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 .card-jogo:hover {
-  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--rg-ink);
+}
+
+.card-jogo .capa {
+  border-bottom: 2px solid var(--rg-ink);
+}
+
+.capa-jogo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rg-selo {
+  display: inline-block;
+  background: var(--rg-ink);
+  color: var(--rg-cream);
+  border-radius: 0.4rem;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.rg-selo.cinza {
+  background: #e3dcf2;
+  color: var(--rg-ink);
+}
+
+.rg-selo.esgotado {
+  background: #b02a37;
+  color: #fff;
+}
+
+.rg-preco {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 0.95rem;
+  color: var(--rg-primary-dark);
+}
+
+.rg-preco.grande {
+  font-size: clamp(1.1rem, 4vw, 1.5rem);
+}
+
+/* ---------- Faixa de abertura do catálogo ---------- */
+
+.rg-hero {
+  position: relative;
+  color: var(--rg-cream);
+  background-color: var(--rg-ink);
+  background-image:
+    radial-gradient(circle at 12% 30%, var(--rg-yellow) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 22%, var(--rg-cyan) 0 2px, transparent 3px),
+    radial-gradient(circle at 90% 70%, var(--rg-yellow) 0 2px, transparent 3px),
+    radial-gradient(circle at 40% 80%, var(--rg-cyan) 0 2px, transparent 3px),
+    linear-gradient(135deg, var(--rg-ink) 0%, var(--rg-ink-2) 100%);
+  border: 2px solid var(--rg-ink);
+  border-radius: 0.8rem;
+  box-shadow: 4px 4px 0 var(--rg-primary);
+}
+
+.rg-hero h1 {
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-weight: 400;
+  font-size: clamp(0.95rem, 3.4vw, 1.4rem);
+  line-height: 1.7;
+}
+
+.rg-hero p {
+  color: rgba(255, 247, 224, 0.92);
+}
+
+/* ---------- Estados: carregando, vazio e erro ---------- */
+
+.rg-estado {
+  background: #fff;
+  border: 2px dashed var(--rg-ink);
+  border-radius: 0.8rem;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.rg-estado .icone {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 0.75rem;
+}
+
+.rg-carregando {
+  display: inline-flex;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.rg-carregando span {
+  width: 14px;
+  height: 14px;
+  background: var(--rg-primary);
+  border: 2px solid var(--rg-ink);
+  animation: rg-pulo 0.9s ease-in-out infinite;
+}
+
+.rg-carregando span:nth-child(2) {
+  background: var(--rg-yellow);
+  animation-delay: 0.15s;
+}
+
+.rg-carregando span:nth-child(3) {
+  background: var(--rg-cyan);
+  animation-delay: 0.3s;
+}
+
+@keyframes rg-pulo {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ---------- Carrinho, pedidos e tabelas ---------- */
+
+.rg-tabela {
+  --bs-table-bg: transparent;
+  margin-bottom: 0;
+}
+
+.rg-tabela th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--rg-muted);
+}
+
+.rg-resumo {
+  position: sticky;
+  top: 1rem;
+}
+
+.rg-dialogo {
+  border: 2px solid var(--rg-ink);
+  border-radius: 0.8rem;
+  box-shadow: 6px 6px 0 var(--rg-ink);
+  padding: 0;
+  width: min(32rem, calc(100vw - 2rem));
+  color: var(--rg-ink);
+}
+
+.rg-dialogo::backdrop {
+  background: rgba(26, 16, 51, 0.65);
+}
+
+.rg-etapas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ---------- Rodapé ---------- */
+
+.rg-rodape {
+  background: var(--rg-ink);
+  color: var(--rg-cream);
+  border-top: 4px solid var(--rg-primary);
+}
+
+.rg-rodape a {
+  color: var(--rg-yellow);
+}
+
+/* ---------- Paginação ---------- */
+
+.pagination {
+  --bs-pagination-color: var(--rg-ink);
+  --bs-pagination-border-color: var(--rg-ink);
+  --bs-pagination-hover-color: var(--rg-ink);
+  --bs-pagination-hover-bg: var(--rg-yellow);
+  --bs-pagination-hover-border-color: var(--rg-ink);
+  --bs-pagination-active-bg: var(--rg-primary);
+  --bs-pagination-active-border-color: var(--rg-ink);
+  --bs-pagination-focus-color: var(--rg-ink);
+  --bs-pagination-disabled-color: #8a8399;
+  --bs-pagination-border-width: 2px;
+  font-weight: 800;
 }

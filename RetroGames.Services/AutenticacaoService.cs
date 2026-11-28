@@ -29,6 +29,39 @@ public class AutenticacaoService : IAutenticacaoService
         return resultado == PasswordVerificationResult.Failed ? null : usuario;
     }
 
+    public async Task<Usuario> CadastrarClienteAsync(string nome, string email, string senha)
+    {
+        var emailLimpo = email.Trim();
+
+        if (await _repositorio.Usuario.BuscarPorEmailAsync(emailLimpo) is not null)
+        {
+            throw new BusinessRuleException(BusinessErrors.EmailJaCadastrado);
+        }
+
+        var cliente = new Usuario
+        {
+            Nome = nome.Trim(),
+            Email = emailLimpo,
+            Ativo = true,
+            DataCadastro = DateTime.UtcNow,
+            IdPerfil = PerfilIds.Cliente,
+        };
+        // RS04: só o hash é guardado.
+        cliente.SenhaHash = _hasher.HashPassword(cliente, senha);
+
+        try
+        {
+            cliente.Id = await _repositorio.Usuario.InserirAsync(cliente);
+        }
+        catch (RegistroDuplicadoException)
+        {
+            // Duas pessoas cadastrando o mesmo e-mail ao mesmo tempo: o UNIQUE do banco decide.
+            throw new BusinessRuleException(BusinessErrors.EmailJaCadastrado);
+        }
+
+        return cliente;
+    }
+
     public async Task GarantirAdministradorInicialAsync(string? email, string? senha)
     {
         if (await _repositorio.Usuario.ExisteAdministradorAsync())

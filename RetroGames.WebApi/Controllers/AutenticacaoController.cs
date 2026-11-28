@@ -40,6 +40,20 @@ public class AutenticacaoController : ControllerBase
         return Ok(new RetroGamesResponseApiModel<UsuarioLogadoResponseApiModel>(usuario.ParaResponse()));
     }
 
+    /// <summary>C01: cadastra um cliente e já inicia a sessão. Responde 201.</summary>
+    [AllowAnonymous]
+    [HttpPost("cadastrar")]
+    public async Task<ActionResult<RetroGamesResponseApiModel<UsuarioLogadoResponseApiModel>>> Cadastrar(
+        CadastrarClienteRequestApiModel request)
+    {
+        var cliente = await _service.CadastrarClienteAsync(request.Nome, request.Email, request.Senha);
+
+        // Após o cadastro, a sessão já começa (mesmo cookie do login).
+        await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, cliente.ParaClaimsPrincipal());
+        return Created("/api/Autenticacao/eu",
+            new RetroGamesResponseApiModel<UsuarioLogadoResponseApiModel>(cliente.ParaResponse()));
+    }
+
     /// <summary>Encerra a sessão. Exige login (política padrão).</summary>
     [HttpPost("logout")]
     public async Task<ActionResult<RetroGamesResponseApiModel>> Logout()

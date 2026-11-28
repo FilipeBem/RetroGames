@@ -10,6 +10,12 @@ public interface IAutenticacaoService
     /// </summary>
     Task<Usuario?> AutenticarAsync(string email, string senha);
 
+    /// <summary>
+    /// C01: cria um usuário ativo com perfil Cliente e senha em hash. E-mail já usado lança EMAIL_JA_CADASTRADO.
+    /// Devolve o usuário com o id gerado.
+    /// </summary>
+    Task<Usuario> CadastrarClienteAsync(string nome, string email, string senha);
+
     /// <summary>Cria o administrador inicial se ainda não houver nenhum administrador.</summary>
     Task GarantirAdministradorInicialAsync(string? email, string? senha);
 }

@@ -28,4 +28,18 @@ public static class BusinessErrors
     /// <summary>Gênero do jogo não existe (RN05).</summary>
     public static readonly BusinessError GeneroNaoEncontrado =
         new(105, "Um ou mais gêneros informados não existem.", HttpStatusCode.NotFound);
+
+    // ---- Módulo de Compras (versão básica: 106, 110 e 111) ----
+
+    /// <summary>Já existe usuário com o e-mail do cadastro (C01).</summary>
+    public static readonly BusinessError EmailJaCadastrado =
+        new(106, "Já existe uma conta com este e-mail.", HttpStatusCode.Conflict);
+
+    /// <summary>Jogo do pedido não existe ou está inativo (C04).</summary>
+    public static readonly BusinessError JogoIndisponivel =
+        new(110, "Um ou mais jogos não estão disponíveis para venda.", HttpStatusCode.BadRequest);
+
+    /// <summary>Quantidade pedida maior que o estoque (C04). O Service pode acrescentar o nome do jogo à mensagem.</summary>
+    public static readonly BusinessError EstoqueInsuficiente =
+        new(111, "Estoque insuficiente.", HttpStatusCode.Conflict);
 }

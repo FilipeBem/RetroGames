@@ -22,6 +22,16 @@ public interface IJogoRepository
     /// <summary>O jogo com o id informado, ou nulo se não existir.</summary>
     Task<Jogo?> BuscarPorIdAsync(int id);
 
+    /// <summary>Os jogos com os ids informados, ativos ou não (lista vazia não encontra nenhum jogo).</summary>
+    Task<IReadOnlyList<Jogo>> ListarPorIdsAsync(IReadOnlyCollection<int> ids);
+
+    /// <summary>
+    /// Baixa a quantidade do estoque do jogo. Só baixa se houver estoque suficiente (a condição vai no próprio
+    /// UPDATE, então o estoque nunca fica negativo, nem com duas compras ao mesmo tempo).
+    /// Devolve falso se nada foi baixado (estoque insuficiente).
+    /// </summary>
+    Task<bool> BaixarEstoqueAsync(int idJogo, int quantidade);
+
     /// <summary>Grava um novo jogo e devolve o id gerado pelo banco.</summary>
     Task<int> InserirAsync(Jogo jogo);
 

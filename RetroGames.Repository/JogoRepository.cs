@@ -114,6 +114,50 @@ public class JogoRepository : RepositoryBase, IJogoRepository
         return await leitor.ReadAsync() ? Mapear(leitor) : null;
     }
 
+    public async Task<IReadOnlyList<Jogo>> ListarPorIdsAsync(IReadOnlyCollection<int> ids)
+    {
+        var jogos = new List<Jogo>();
+        if (ids.Count == 0)
+        {
+            return jogos;
+        }
+
+        // Só os nomes dos parâmetros (@idJogo0, @idJogo1...) são montados; os valores entram como parâmetro.
+        var nomes = ids.Select((_, indice) => $"@idJogo{indice}").ToList();
+        var sql = $"SELECT {Colunas} FROM tb_jogo WHERE co_seq_jogo IN ({string.Join(", ", nomes)})";
+
+        await using var conexao = await AbrirConexaoAsync();
+        await using var comando = CriarComando(conexao, sql);
+        var indiceParametro = 0;
+        foreach (var id in ids)
+        {
+            AdicionarParametro(comando, nomes[indiceParametro++], id);
+        }
+
+        await using var leitor = (MySqlDataReader)await comando.ExecuteReaderAsync();
+        while (await leitor.ReadAsync())
+        {
+            jogos.Add(Mapear(leitor));
+        }
+
+        return jogos;
+    }
+
+    public async Task<bool> BaixarEstoqueAsync(int idJogo, int quantidade)
+    {
+        const string sql = @"UPDATE tb_jogo
+                                SET qt_estoque = qt_estoque - @quantidade
+                              WHERE co_seq_jogo = @idJogo
+                                AND qt_estoque >= @quantidade";
+
+        await using var conexao = await AbrirConexaoAsync();
+        await using var comando = CriarComando(conexao, sql);
+        AdicionarParametro(comando, "@idJogo", idJogo);
+        AdicionarParametro(comando, "@quantidade", quantidade);
+
+        return await ExecutarGravacaoAsync(comando) > 0;
+    }
+
     public async Task<int> InserirAsync(Jogo jogo)
     {
         const string sql = @"INSERT INTO tb_jogo

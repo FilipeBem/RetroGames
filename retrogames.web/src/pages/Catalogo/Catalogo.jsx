@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { condicaoJogoApi, generoApi, jogoApi, plataformaApi } from '../../api/servicos'
+import { generoApi, jogoApi, plataformaApi } from '../../api/servicos'
 import { obterMensagemErro } from '../../api/erros'
 import CardJogo from '../../components/CardJogo'
 import Paginacao from '../../components/Paginacao'
@@ -110,10 +110,16 @@ function Catalogo() {
 
   return (
     <>
-      <h1 className="h3 mb-3">Catálogo</h1>
+      <section className="rg-hero p-4 p-md-5 mb-4" aria-labelledby="titulo-catalogo">
+        <h1 id="titulo-catalogo" className="mb-3">Clássicos que marcaram época</h1>
+        <p className="mb-0 fs-5">
+          Jogos retrô usados, testados e prontos para jogar. Busque pelo nome ou filtre por console e gênero.
+        </p>
+      </section>
 
-      <form className="row g-2 mb-4" onSubmit={enviarBusca}>
-        <div className="col-12 col-md-5">
+      <div className="rg-card p-3 mb-4">
+      <form className="row g-2" onSubmit={enviarBusca} role="search" aria-label="Filtrar jogos">
+        <div className="col-12 col-md-4">
           <label htmlFor="busca" className="visually-hidden">Buscar por nome</label>
           <input
             id="busca"
@@ -138,7 +144,7 @@ function Catalogo() {
             ))}
           </select>
         </div>
-        <div className="col-6 col-md-2">
+        <div className="col-6 col-md-3">
           <label htmlFor="genero" className="visually-hidden">Gênero</label>
           <select
             id="genero"
@@ -154,9 +160,10 @@ function Catalogo() {
         </div>
         <div className="col-12 col-md-2 d-flex gap-2">
           <button type="submit" className="btn btn-primary flex-fill">Buscar</button>
-          <button type="button" className="btn btn-outline-secondary" onClick={limparFiltros}>Limpar</button>
+          <button type="button" className="btn btn-outline-dark" onClick={limparFiltros}>Limpar</button>
         </div>
       </form>
+      </div>
 
       {carregando && <Carregando texto="Carregando jogos..." />}
 
@@ -166,13 +173,14 @@ function Catalogo() {
 
       {!carregando && !erro && resultado && resultado.itens.length === 0 && (
         <EstadoVazio titulo="Nenhum jogo encontrado">
-          <p>Tente outra busca ou limpe os filtros.</p>
+          <p>Tente outra busca ou volte a ver todos os jogos.</p>
+          <button type="button" className="btn btn-primary" onClick={limparFiltros}>Limpar filtros</button>
         </EstadoVazio>
       )}
 
       {!carregando && !erro && resultado && resultado.itens.length > 0 && (
         <>
-          <p className="text-muted small">{resultado.totalItens} jogo(s) encontrado(s)</p>
+          <p className="text-muted" aria-live="polite">{resultado.totalItens} jogo(s) encontrado(s)</p>
           <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3">
             {resultado.itens.map((jogo) => (
               <div className="col" key={jogo.id}>
